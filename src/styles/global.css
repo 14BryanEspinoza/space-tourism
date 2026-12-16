@@ -264,6 +264,37 @@
   }
 
   /*
+   * Destination tabs. Selection is styled from `aria-selected`, the same
+   * attribute assistive technology reads.
+   */
+  .destination-tab {
+    padding-block: 0.5rem;
+    font-size: var(--text-small);
+    letter-spacing: var(--tracking-nav);
+    text-transform: uppercase;
+    color: var(--space-blue);
+    border-block-end: 3px solid transparent;
+    transition:
+      color 150ms ease,
+      border-color 150ms ease;
+  }
+
+  .destination-tab:hover {
+    color: var(--space-white);
+  }
+
+  .destination-tab[aria-selected="true"] {
+    color: var(--space-white);
+    border-block-end-color: var(--space-white);
+  }
+
+  @media (min-width: 1024px) {
+    .destination-tab {
+      font-size: var(--text-nav);
+    }
+  }
+
+  /*
    * Mobile navigation panel. The open state is read from `aria-expanded` on the
    * toggle, so the visual state and the accessible state cannot drift apart;
    * the script only moves focus and closes on Escape, outside click or resize.

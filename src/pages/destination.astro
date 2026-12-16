@@ -1,0 +1,114 @@
+---
+import { Picture } from "astro:assets";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { destinations } from "@lib/dataset";
+import { destinationImage } from "@lib/images";
+---
+
+<BaseLayout
+  title="Destino | Space Tourism"
+  description="Elegí entre la Luna, Marte, Europa y Titán: distancia, tiempo de viaje y qué esperar en cada destino."
+  section="destination"
+>
+  <section class="mx-auto w-full max-w-[1440px] px-6 pb-16 sm:px-10 lg:px-16 lg:pb-24">
+    <h1 class="text-nav tracking-eyebrow text-space-blue uppercase sm:text-[20px] lg:text-display-5">
+      <span class="mr-4 font-bold text-white/25" aria-hidden="true">
+        01
+      </span>
+      Elige tu destino
+    </h1>
+
+    <div
+      data-tabs
+      class="mt-8 grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16"
+    >
+      <div class="flex justify-center">
+        {destinations.map((destination, index) => (
+          <div
+            data-tab-image
+            data-slug={destination.slug}
+            hidden={index !== 0}
+            class="w-full max-w-[300px] lg:max-w-[480px]"
+          >
+            <Picture
+              src={destinationImage(destination)}
+              alt=""
+              formats={["avif", "webp"]}
+              widths={[300, 480]}
+              sizes="(min-width: 1024px) 480px, 300px"
+              loading={index === 0 ? "eager" : "lazy"}
+              fetchpriority={index === 0 ? "high" : "auto"}
+              class="h-auto w-full"
+            />
+          </div>
+        ))}
+      </div>
+
+      <div>
+        <div
+          role="tablist"
+          aria-label="Destinos"
+          class="flex justify-center gap-6 lg:justify-start"
+        >
+          {destinations.map((destination, index) => (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${destination.slug}`}
+              aria-controls={`panel-${destination.slug}`}
+              aria-selected={index === 0 ? "true" : "false"}
+              tabindex={index === 0 ? 0 : -1}
+              data-slug={destination.slug}
+              class="destination-tab"
+            >
+              {destination.name}
+            </button>
+          ))}
+        </div>
+
+        {destinations.map((destination, index) => (
+          <div
+            role="tabpanel"
+            id={`panel-${destination.slug}`}
+            aria-labelledby={`tab-${destination.slug}`}
+            data-slug={destination.slug}
+            hidden={index !== 0}
+            class="mt-6 text-center lg:mt-8 lg:text-left"
+          >
+            <h2 class="text-display-3 text-space-white uppercase">
+              {destination.name}
+            </h2>
+            <p class="mt-4 text-body-lg text-space-blue">
+              {destination.description}
+            </p>
+
+            <dl class="mt-8 flex flex-col gap-6 border-t border-white/15 pt-6 sm:flex-row sm:justify-center sm:gap-16 lg:justify-start">
+              <div>
+                <dt class="text-small tracking-eyebrow text-space-blue uppercase">
+                  Distancia promedio
+                </dt>
+                <dd class="mt-2 text-display-5 text-space-white uppercase">
+                  {destination.distance}
+                </dd>
+              </div>
+              <div>
+                <dt class="text-small tracking-eyebrow text-space-blue uppercase">
+                  Tiempo estimado de viaje
+                </dt>
+                <dd class="mt-2 text-display-5 text-space-white uppercase">
+                  {destination.travel}
+                </dd>
+              </div>
+            </dl>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initTabs } from "@scripts/tabs";
+
+  initTabs();
+</script>
