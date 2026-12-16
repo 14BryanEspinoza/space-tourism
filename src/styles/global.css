@@ -219,6 +219,51 @@
 
 @layer components {
   /*
+   * The circular call to action from the design. It is a real link, so it works
+   * without JavaScript and exposes a proper accessible name.
+   */
+  .explore-button {
+    position: relative;
+    display: inline-flex;
+    width: 9.375rem;
+    height: 9.375rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background-color: var(--space-white);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    letter-spacing: 0.125em;
+    color: var(--space-black);
+    text-transform: uppercase;
+    transition: box-shadow 250ms ease;
+  }
+
+  .explore-button:hover {
+    box-shadow: 0 0 0 2.5rem rgb(255 255 255 / 0.1);
+  }
+
+  @media (min-width: 768px) {
+    .explore-button {
+      width: 15.125rem;
+      height: 15.125rem;
+      font-size: 2rem;
+    }
+
+    .explore-button:hover {
+      box-shadow: 0 0 0 4rem rgb(255 255 255 / 0.1);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .explore-button {
+      width: 17.125rem;
+      height: 17.125rem;
+    }
+  }
+
+  /*
    * Mobile navigation panel. The open state is read from `aria-expanded` on the
    * toggle, so the visual state and the accessible state cannot drift apart;
    * the script only moves focus and closes on Escape, outside click or resize.

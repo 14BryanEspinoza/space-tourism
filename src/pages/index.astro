@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
+import { withBase } from "@lib/paths";
 ---
 
 <BaseLayout
@@ -7,12 +8,26 @@ import BaseLayout from "@layouts/BaseLayout.astro";
   description="Explorá destinos, tripulación y tecnología para tu próximo viaje al espacio."
   section="home"
 >
-  <section class="mx-auto w-full max-w-6xl px-6 py-16 sm:px-10 lg:px-16">
-    <h1 class="text-display-4 tracking-eyebrow text-space-blue uppercase">
-      Shell en construcción
-    </h1>
-    <p class="mt-4 max-w-prose text-body-lg text-space-blue">
-      La estructura, la navegación y los fondos ya están en su lugar.
-    </p>
+  <section class="mx-auto flex w-full max-w-[1440px] flex-1 flex-col items-center justify-center gap-16 px-6 py-12 text-center sm:px-10 lg:flex-row lg:items-end lg:justify-between lg:gap-8 lg:px-16 lg:pt-24 lg:pb-32 lg:text-left">
+    <div class="max-w-xl lg:max-w-[560px]">
+      <h1>
+        <span class="block font-sans text-nav tracking-eyebrow text-space-blue uppercase sm:text-[20px] lg:text-display-5">
+          Así que quieres viajar al
+        </span>
+        <span class="mt-4 block text-[80px] leading-none text-space-white uppercase sm:text-[100px] lg:mt-6 lg:text-display-1">
+          Espacio
+        </span>
+      </h1>
+      <p class="mt-6 text-body-lg text-space-blue lg:max-w-[444px]">
+        Seamos sinceros: si quieres ir al espacio, más vale ir de verdad al
+        espacio exterior y no quedarte flotando en el borde. Así que ponte
+        cómodo y relájate: te vamos a dar una experiencia realmente de otro
+        mundo.
+      </p>
+    </div>
+
+    <a href={withBase("/destination")} class="explore-button">
+      Explorar
+    </a>
   </section>
 </BaseLayout>
