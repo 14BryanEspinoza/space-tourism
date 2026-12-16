@@ -1,0 +1,101 @@
+---
+import { Picture } from "astro:assets";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { crew } from "@lib/dataset";
+import { crewImage } from "@lib/images";
+---
+
+<BaseLayout
+  title="Tripulación | Space Tourism"
+  description="Conocé a los cuatro tripulantes que te acompañan: comandante, piloto, especialista de misión e ingeniera de vuelo."
+  section="crew"
+>
+  <section class="mx-auto w-full max-w-[1440px] px-6 pb-16 sm:px-10 lg:px-16 lg:pb-24">
+    <h1 class="text-nav tracking-eyebrow text-space-blue uppercase sm:text-[20px] lg:text-display-5">
+      <span class="mr-4 font-bold text-white/25" aria-hidden="true">
+        02
+      </span>
+      Conocé a tu tripulación
+    </h1>
+
+    <div
+      data-tabs
+      class="mt-8 flex flex-col gap-8 lg:grid lg:grid-cols-2 lg:items-center lg:gap-16"
+    >
+      <div class="flex justify-center lg:order-last">
+        {crew.map((member, index) => (
+          <div
+            data-tab-image
+            data-slug={member.slug}
+            hidden={index !== 0}
+            class="w-full max-w-[300px] lg:max-w-[430px]"
+          >
+            <Picture
+              src={crewImage(member)}
+              alt=""
+              formats={["avif", "webp"]}
+              widths={[300, 430, 568]}
+              sizes="(min-width: 1024px) 430px, 300px"
+              loading={index === 0 ? "eager" : "lazy"}
+              fetchpriority={index === 0 ? "high" : "auto"}
+              class="h-auto w-full"
+            />
+          </div>
+        ))}
+      </div>
+
+      <div class="flex flex-col gap-6 lg:gap-10">
+        {crew.map((member, index) => (
+          <div
+            role="tabpanel"
+            id={`panel-${member.slug}`}
+            aria-labelledby={`tab-${member.slug}`}
+            data-slug={member.slug}
+            hidden={index !== 0}
+            class="text-center lg:order-first lg:text-left"
+          >
+            <h2 class="flex flex-col gap-2">
+              <span class="text-nav tracking-nav text-white/50 uppercase sm:text-display-4 lg:text-display-5">
+                {member.role}
+              </span>
+              <span class="text-display-4 text-space-white uppercase sm:text-display-3">
+                {member.name}
+              </span>
+            </h2>
+            <p class="mx-auto mt-6 max-w-[444px] text-body-lg text-space-blue lg:mx-0">
+              {member.bio}
+            </p>
+          </div>
+        ))}
+
+        <div
+          role="tablist"
+          aria-label="Tripulantes"
+          class="order-first flex justify-center gap-4 lg:order-none lg:justify-start"
+        >
+          {crew.map((member, index) => (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${member.slug}`}
+              aria-controls={`panel-${member.slug}`}
+              aria-selected={index === 0 ? "true" : "false"}
+              tabindex={index === 0 ? 0 : -1}
+              data-slug={member.slug}
+              class="crew-tab"
+            >
+              <span class="sr-only">{member.name}</span>
+              <span class="crew-tab__dot" aria-hidden="true" />
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initTabs } from "@scripts/tabs";
+
+  initTabs();
+</script>
