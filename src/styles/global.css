@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme {
+  --color-space-black: #0b0d17;
+  --color-space-blue: #d0d6f9;
+  --color-space-white: #ffffff;
+  --color-space-gray: #727272;
+
+  --font-display: "Bellefair", "Times New Roman", serif;
+  --font-sans: "Barlow Condensed", "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-space-black);
+    color: var(--color-space-white);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
