@@ -7,6 +7,7 @@
 ## 📌 Descripción
 
 La página simula un sitio web de una empresa turística del espacio exterior. Se pueden explorar distintas secciones como:
+
 - Destinos espaciales
 - Información de la tripulación
 - Tecnología utilizada
@@ -17,23 +18,23 @@ El diseño está inspirado en el desafío original de [Frontend Mentor](https://
 
 ## 🧩 Tecnologías utilizadas
 
-- HTML5 semántico  
-- CSS3 personalizado  
-- JavaScript (funcionalidades interactivas)  
-- Responsive Design (Mobile First)  
-- Navegación con checkbox/menu hamburguesa  
-- SEO básico (meta tags, OG tags)  
+- HTML5 semántico
+- CSS3 personalizado
+- JavaScript (funcionalidades interactivas)
+- Responsive Design (Mobile First)
+- Navegación con checkbox/menu hamburguesa
+- SEO básico (meta tags, OG tags)
 - Favicon
 
 ---
 
 ## 🧭 Estructura del sitio
 
-- **Header**: logo, navegación con menú hamburguesa y enlaces a secciones  
-- **Home**: mensaje de bienvenida y llamado a explorar  
-- **Destination**: (html/destination.html) destinos espaciales  
-- **Crew**: (html/crew.html) presentación del equipo  
-- **Technology**: (html/technology.html) detalles de la tecnología espacial  
+- **Header**: logo, navegación con menú hamburguesa y enlaces a secciones
+- **Home**: mensaje de bienvenida y llamado a explorar
+- **Destination**: (html/destination.html) destinos espaciales
+- **Crew**: (html/crew.html) presentación del equipo
+- **Technology**: (html/technology.html) detalles de la tecnología espacial
 - **Botón EXPLORE**: redirige a sección destacada
 
 ---
@@ -65,10 +66,10 @@ El diseño está inspirado en el desafío original de [Frontend Mentor](https://
 
 ## 🛠️ En desarrollo
 
-- [ ] Añadir animaciones suaves entre secciones  
-- [ ] Agregar transiciones con JavaScript  
-- [ ] Optimizar imágenes para carga rápida  
-- [ ] Añadir versión en español de todos los textos  
+- [ ] Añadir animaciones suaves entre secciones
+- [ ] Agregar transiciones con JavaScript
+- [ ] Optimizar imágenes para carga rápida
+- [ ] Añadir versión en español de todos los textos
 - [ ] Adaptar navegación con enfoque accesible (teclado + lector pantalla)
 
 ---
