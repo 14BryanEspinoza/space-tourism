@@ -1,5 +1,6 @@
 ---
 import { Picture } from "astro:assets";
+import PageHeading from "@components/PageHeading.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import { technology } from "@lib/dataset";
 import { technologyLandscape, technologyPortrait } from "@lib/images";
@@ -7,16 +8,11 @@ import { technologyLandscape, technologyPortrait } from "@lib/images";
 
 <BaseLayout
   title="Tecnología | Space Tourism"
-  description="Conocé el vehículo de lanzamiento, el puerto espacial y la cápsula espacial que hacen posible el viaje."
+  description="Conoce el vehículo de lanzamiento, el puerto espacial y la cápsula espacial que hacen posible el viaje."
   section="technology"
 >
   <section class="mx-auto w-full max-w-[1440px] px-6 pb-16 sm:px-10 lg:px-16 lg:pb-24">
-    <h1 class="text-nav tracking-eyebrow text-space-blue uppercase sm:text-[20px] lg:text-display-5">
-      <span class="mr-4 font-bold text-white/25" aria-hidden="true">
-        03
-      </span>
-      La tecnología del espacio
-    </h1>
+    <PageHeading index="03" title="La tecnología del espacio" />
 
     <div
       data-tabs
@@ -78,9 +74,9 @@ import { technologyLandscape, technologyPortrait } from "@lib/images";
             <div class="lg:hidden">
               <Picture
                 src={technologyLandscape(item)}
-                alt=""
+                alt={item.name}
                 formats={["avif", "webp"]}
-                widths={[384, 768]}
+                widths={[384, 768, 1024]}
                 sizes="(min-width: 768px) 768px, 100vw"
                 loading={index === 0 ? "eager" : "lazy"}
                 fetchpriority={index === 0 ? "high" : "auto"}
@@ -90,9 +86,9 @@ import { technologyLandscape, technologyPortrait } from "@lib/images";
             <div class="hidden lg:block">
               <Picture
                 src={technologyPortrait(item)}
-                alt=""
+                alt={item.name}
                 formats={["avif", "webp"]}
-                widths={[343, 515]}
+                widths={[343, 515, 1030]}
                 sizes="(min-width: 1024px) 515px, 0px"
                 loading="lazy"
                 class="h-auto w-full"
@@ -109,4 +105,22 @@ import { technologyLandscape, technologyPortrait } from "@lib/images";
   import { initTabs } from "@scripts/tabs";
 
   initTabs();
+
+  // The numbered tabs are horizontal on small screens and vertical on desktop.
+  const tablist = document.querySelector<HTMLElement>(
+    '[data-tabs] [role="tablist"]',
+  );
+  const desktop = window.matchMedia("(min-width: 1024px)");
+
+  if (tablist) {
+    const syncOrientation = (): void => {
+      tablist.setAttribute(
+        "aria-orientation",
+        desktop.matches ? "vertical" : "horizontal",
+      );
+    };
+
+    syncOrientation();
+    desktop.addEventListener("change", syncOrientation);
+  }
 </script>
