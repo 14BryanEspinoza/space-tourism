@@ -295,6 +295,41 @@
   }
 
   /*
+   * Crew dots. The visible dot is small like the design, but the button keeps a
+   * 44px hit area for touch.
+   */
+  .crew-tab {
+    display: inline-flex;
+    width: 2.75rem;
+    height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .crew-tab__dot {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 9999px;
+    background-color: rgb(255 255 255 / 0.25);
+    transition: background-color 150ms ease;
+  }
+
+  .crew-tab:hover .crew-tab__dot {
+    background-color: rgb(255 255 255 / 0.6);
+  }
+
+  .crew-tab[aria-selected="true"] .crew-tab__dot {
+    background-color: var(--space-white);
+  }
+
+  @media (min-width: 768px) {
+    .crew-tab__dot {
+      width: 0.75rem;
+      height: 0.75rem;
+    }
+  }
+
+  /*
    * Mobile navigation panel. The open state is read from `aria-expanded` on the
    * toggle, so the visual state and the accessible state cannot drift apart;
    * the script only moves focus and closes on Escape, outside click or resize.
