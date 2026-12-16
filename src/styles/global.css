@@ -178,6 +178,9 @@
     background-color: var(--space-black);
     color: var(--space-white);
     font-family: var(--font-sans);
+    /* The closed off-canvas nav sits past the right edge; clip keeps it from
+       adding horizontal scroll without creating a scroll container. */
+    overflow-x: clip;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
