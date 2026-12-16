@@ -295,6 +295,45 @@
   }
 
   /*
+   * Technology numbered tabs. Geometry is CSS-driven so the visible state is
+   * still `aria-selected`.
+   */
+  .tech-tab {
+    display: inline-flex;
+    width: 2.5rem;
+    height: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 1px solid rgb(255 255 255 / 0.25);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--space-white);
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .tech-tab:hover {
+    border-color: rgb(255 255 255 / 0.6);
+  }
+
+  .tech-tab[aria-selected="true"] {
+    border-color: var(--space-white);
+    background-color: var(--space-white);
+    color: var(--space-black);
+  }
+
+  @media (min-width: 1024px) {
+    .tech-tab {
+      width: 5rem;
+      height: 5rem;
+      font-size: 2rem;
+    }
+  }
+
+  /*
    * Crew dots. The visible dot is small like the design, but the button keeps a
    * 44px hit area for touch.
    */

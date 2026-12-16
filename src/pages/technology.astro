@@ -1,0 +1,112 @@
+---
+import { Picture } from "astro:assets";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { technology } from "@lib/dataset";
+import { technologyLandscape, technologyPortrait } from "@lib/images";
+---
+
+<BaseLayout
+  title="Tecnología | Space Tourism"
+  description="Conocé el vehículo de lanzamiento, el puerto espacial y la cápsula espacial que hacen posible el viaje."
+  section="technology"
+>
+  <section class="mx-auto w-full max-w-[1440px] px-6 pb-16 sm:px-10 lg:px-16 lg:pb-24">
+    <h1 class="text-nav tracking-eyebrow text-space-blue uppercase sm:text-[20px] lg:text-display-5">
+      <span class="mr-4 font-bold text-white/25" aria-hidden="true">
+        03
+      </span>
+      La tecnología del espacio
+    </h1>
+
+    <div
+      data-tabs
+      class="mt-8 flex flex-col gap-6 lg:grid lg:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-12"
+    >
+      <div
+        role="tablist"
+        aria-label="Tecnologías"
+        class="flex justify-center gap-4 lg:flex-col lg:justify-start lg:gap-8"
+      >
+        {technology.map((item, index) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${item.slug}`}
+            aria-controls={`panel-${item.slug}`}
+            aria-selected={index === 0 ? "true" : "false"}
+            tabindex={index === 0 ? 0 : -1}
+            data-slug={item.slug}
+            class="tech-tab"
+          >
+            <span class="sr-only">{item.name}</span>
+            <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+          </button>
+        ))}
+      </div>
+
+      {technology.map((item, index) => (
+        <div
+          role="tabpanel"
+          id={`panel-${item.slug}`}
+          aria-labelledby={`tab-${item.slug}`}
+          data-slug={item.slug}
+          hidden={index !== 0}
+          class="text-center lg:text-left"
+        >
+          <h2 class="flex flex-col gap-2">
+            <span class="text-nav tracking-eyebrow text-space-blue uppercase">
+              La terminología
+            </span>
+            <span class="text-display-4 text-space-white uppercase sm:text-display-3">
+              {item.name}
+            </span>
+          </h2>
+          <p class="mx-auto mt-6 max-w-[444px] text-body-lg text-space-blue lg:mx-0">
+            {item.description}
+          </p>
+        </div>
+      ))}
+
+      <div class="order-first flex justify-center lg:order-none">
+        {technology.map((item, index) => (
+          <div
+            data-tab-image
+            data-slug={item.slug}
+            hidden={index !== 0}
+            class="w-full"
+          >
+            <div class="lg:hidden">
+              <Picture
+                src={technologyLandscape(item)}
+                alt=""
+                formats={["avif", "webp"]}
+                widths={[384, 768]}
+                sizes="(min-width: 768px) 768px, 100vw"
+                loading={index === 0 ? "eager" : "lazy"}
+                fetchpriority={index === 0 ? "high" : "auto"}
+                class="h-auto w-full"
+              />
+            </div>
+            <div class="hidden lg:block">
+              <Picture
+                src={technologyPortrait(item)}
+                alt=""
+                formats={["avif", "webp"]}
+                widths={[343, 515]}
+                sizes="(min-width: 1024px) 515px, 0px"
+                loading="lazy"
+                class="h-auto w-full"
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initTabs } from "@scripts/tabs";
+
+  initTabs();
+</script>
