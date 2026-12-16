@@ -1,0 +1,87 @@
+---
+import latinFont from "@assets/fonts/barlow-condensed-400-latin.woff2?url";
+import Header from "@components/Header.astro";
+import { backgrounds, type Section } from "@lib/backgrounds";
+
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  section: Section;
+}
+
+const { title, description, section } = Astro.props;
+const background = backgrounds[section];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b0d17" />
+    <meta name="generator" content={Astro.generator} />
+    <link
+      rel="icon"
+      type="image/png"
+      href={`${import.meta.env.BASE_URL}favicon.png`}
+    />
+    <link
+      rel="preload"
+      href={latinFont}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+  </head>
+  <body class="relative flex min-h-dvh flex-col">
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-sm focus:bg-space-black focus:px-4 focus:py-2 focus:text-nav focus:tracking-nav focus:text-space-white focus:uppercase focus:outline-2 focus:outline-space-blue"
+    >
+      Saltar al contenido
+    </a>
+
+    <!--
+      One art-directed background per page: the same three JPEGs the design
+      ships, picked by viewport instead of by JavaScript.
+    -->
+    <picture>
+      <source
+        media="(min-width: 1024px)"
+        srcset={background.desktop.src}
+        width={background.desktop.width}
+        height={background.desktop.height}
+      />
+      <source
+        media="(min-width: 768px)"
+        srcset={background.tablet.src}
+        width={background.tablet.width}
+        height={background.tablet.height}
+      />
+      <img
+        src={background.mobile.src}
+        alt=""
+        width={background.mobile.width}
+        height={background.mobile.height}
+        class="fixed inset-0 -z-10 h-full w-full object-cover"
+        fetchpriority="high"
+      />
+    </picture>
+
+    <Header />
+
+    <!--
+      tabindex="-1" turns the region into a focus target so the skip link moves
+      focus here; outline-none keeps the programmatic focus from drawing a ring
+      around the whole page.
+    -->
+    <main id="contenido" tabindex="-1" class="flex-1 outline-none">
+      <slot />
+    </main>
+  </body>
+</html>

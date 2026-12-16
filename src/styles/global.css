@@ -216,3 +216,127 @@
     }
   }
 }
+
+@layer components {
+  /*
+   * Mobile navigation panel. The open state is read from `aria-expanded` on the
+   * toggle, so the visual state and the accessible state cannot drift apart;
+   * the script only moves focus and closes on Escape, outside click or resize.
+   */
+  .site-nav {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-end: 0;
+    z-index: 30;
+    display: flex;
+    width: min(80vw, 22rem);
+    flex-direction: column;
+    background-color: rgb(11 13 23 / 0.95);
+    backdrop-filter: blur(24px);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition:
+      transform 200ms ease,
+      visibility 200ms;
+  }
+
+  [data-nav-toggle][aria-expanded="true"] ~ .site-nav {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .nav-icon-close {
+    display: none;
+  }
+
+  [data-nav-toggle][aria-expanded="true"] [data-nav-icon="open"] {
+    display: none;
+  }
+
+  [data-nav-toggle][aria-expanded="true"] .nav-icon-close {
+    display: block;
+  }
+
+  .site-nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-block: 7rem 2rem;
+    padding-inline: 2rem;
+  }
+
+  .nav-link {
+    display: flex;
+    width: 100%;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding-block: 0.5rem;
+    font-size: var(--text-nav);
+    letter-spacing: var(--tracking-nav);
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: var(--space-blue);
+    transition: color 150ms ease;
+  }
+
+  .nav-link:hover {
+    color: var(--space-white);
+  }
+
+  .nav-link__index {
+    font-weight: 700;
+    color: var(--space-white);
+  }
+
+  .nav-link[aria-current="page"] {
+    color: var(--space-white);
+    border-inline-end: 3px solid var(--space-white);
+  }
+
+  @media (min-width: 768px) {
+    .site-nav {
+      position: static;
+      width: auto;
+      padding-inline: 2rem;
+      background-color: rgb(255 255 255 / 0.05);
+      backdrop-filter: blur(24px);
+      transform: none;
+      visibility: visible;
+    }
+
+    .site-nav ul {
+      flex-direction: row;
+      align-items: center;
+      gap: 2rem;
+      padding: 0;
+    }
+
+    .nav-link {
+      width: auto;
+      padding-block: 1.5rem;
+      border-inline-end: 0;
+      border-block-end: 3px solid transparent;
+    }
+
+    .nav-link[aria-current="page"] {
+      border-inline-end: 0;
+      border-block-end-color: var(--space-white);
+    }
+
+    /* The design drops the numeric prefix on tablet and brings it back on
+       desktop. */
+    .nav-link__index {
+      display: none;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .site-nav ul {
+      gap: 3rem;
+    }
+
+    .nav-link__index {
+      display: inline;
+    }
+  }
+}
