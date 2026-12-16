@@ -16,12 +16,20 @@ export function initSiteNav(): void {
   const label = toggle.querySelector<HTMLElement>("[data-nav-label]");
   const firstLink = nav.querySelector<HTMLAnchorElement>("a[href]");
   const desktop = window.matchMedia("(min-width: 768px)");
+  // While the panel covers the page, everything behind it leaves the tab order.
+  const inertTargets = document.querySelectorAll<HTMLElement>(
+    'main, a[href="#contenido"]',
+  );
 
   const isOpen = (): boolean => toggle.getAttribute("aria-expanded") === "true";
 
   const setOpen = (open: boolean, restoreFocus = false): void => {
     toggle.setAttribute("aria-expanded", String(open));
     document.body.classList.toggle("overflow-hidden", open);
+
+    for (const target of inertTargets) {
+      target.toggleAttribute("inert", open);
+    }
 
     if (label) {
       label.textContent = open ? "Cerrar menú" : "Abrir menú";

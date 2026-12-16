@@ -1,4 +1,5 @@
 ---
+import displayFont from "@assets/fonts/bellefair-400-latin.woff2?url";
 import latinFont from "@assets/fonts/barlow-condensed-400-latin.woff2?url";
 import Header from "@components/Header.astro";
 import { backgrounds, type Section } from "@lib/backgrounds";
@@ -33,6 +34,13 @@ const background = backgrounds[section];
     <link
       rel="preload"
       href={latinFont}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href={displayFont}
       as="font"
       type="font/woff2"
       crossorigin
