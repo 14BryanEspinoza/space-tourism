@@ -2,7 +2,5 @@ dist/
 .astro/
 node_modules/
 pnpm-lock.yaml
-assets/
-json/
 design/
 odd/

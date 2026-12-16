@@ -1,0 +1,95 @@
+{
+  "destinations": [
+    {
+      "slug": "moon",
+      "name": "Luna",
+      "description": "Ve nuestro planeta como nunca antes lo habías visto. Un viaje relajado y perfecto para recuperar perspectiva y volver renovado. Y ya que estás allí, recorre un poco de historia visitando los sitios de alunizaje de la Luna 2 y el Apolo 11.",
+      "distance": "384.400 km",
+      "travel": "3 días",
+      "image": "image-moon.png"
+    },
+    {
+      "slug": "mars",
+      "name": "Marte",
+      "description": "No olvides empacar tus botas de montaña. Las necesitarás para conquistar el Monte Olimpo, la montaña más alta de todos los planetas de nuestro sistema solar: ¡dos veces y media el Everest!",
+      "distance": "225 millones de km",
+      "travel": "9 meses",
+      "image": "image-mars.png"
+    },
+    {
+      "slug": "europa",
+      "name": "Europa",
+      "description": "La más pequeña de las cuatro lunas galileanas que orbitan Júpiter, Europa es el sueño de cualquier amante del invierno. Con su superficie helada, es perfecta para patinar sobre hielo, jugar al curling o al hockey, o simplemente relajarse en una acogedora cabaña invernal.",
+      "distance": "628 millones de km",
+      "travel": "3 años",
+      "image": "image-europa.png"
+    },
+    {
+      "slug": "titan",
+      "name": "Titán",
+      "description": "La única luna, además de la Tierra, con una atmósfera densa: Titán es un hogar lejos de casa (¡solo unos cientos de grados más fría!). Como bonus, ofrece vistas impresionantes de los anillos de Saturno.",
+      "distance": "1.600 millones de km",
+      "travel": "7 años",
+      "image": "image-titan.png"
+    }
+  ],
+  "crew": [
+    {
+      "slug": "douglas-hurley",
+      "name": "Douglas Hurley",
+      "role": "Comandante",
+      "bio": "Douglas Gerald Hurley es un ingeniero estadounidense, ex piloto del Cuerpo de Marines y ex astronauta de la NASA. Voló al espacio por tercera vez como comandante de la misión Crew Dragon Demo-2.",
+      "image": "image-douglas-hurley.png"
+    },
+    {
+      "slug": "mark-shuttleworth",
+      "name": "Mark Shuttleworth",
+      "role": "Especialista de misión",
+      "bio": "Mark Richard Shuttleworth es fundador y CEO de Canonical, la empresa detrás del sistema operativo Ubuntu, basado en Linux. Shuttleworth se convirtió en el primer sudafricano en viajar al espacio como turista espacial.",
+      "image": "image-mark-shuttleworth.png"
+    },
+    {
+      "slug": "victor-glover",
+      "name": "Victor Glover",
+      "role": "Piloto",
+      "bio": "Piloto en el primer vuelo operativo de la Crew Dragon de SpaceX hacia la Estación Espacial Internacional. Glover es comandante de la Marina de Estados Unidos, donde pilota un F/A-18. Fue miembro de la tripulación de la Expedición 64 y se desempeñó como ingeniero de vuelo de sistemas de la estación.",
+      "image": "image-victor-glover.png"
+    },
+    {
+      "slug": "anousheh-ansari",
+      "name": "Anousheh Ansari",
+      "role": "Ingeniera de vuelo",
+      "bio": "Anousheh Ansari es una ingeniera iraní-estadounidense y cofundadora de Prodea Systems. Ansari fue la cuarta turista espacial autofinanciada, la primera mujer autofinanciada en volar a la ISS y la primera persona iraní en el espacio.",
+      "image": "image-anousheh-ansari.png"
+    }
+  ],
+  "technology": [
+    {
+      "slug": "launch-vehicle",
+      "name": "Vehículo de lanzamiento",
+      "description": "Un vehículo de lanzamiento o cohete portador es un vehículo propulsado por cohete que se usa para llevar una carga útil desde la superficie de la Tierra hasta el espacio, generalmente a la órbita terrestre o más allá. Nuestro cohete portador WEB-X es el más potente en operación. Con 150 metros de altura, ¡es una vista imponente en la plataforma de lanzamiento!",
+      "images": {
+        "portrait": "image-launch-vehicle-portrait.jpg",
+        "landscape": "image-launch-vehicle-landscape.jpg"
+      }
+    },
+    {
+      "slug": "spaceport",
+      "name": "Puerto espacial",
+      "description": "Un puerto espacial o cosmódromo es un sitio para lanzar (o recibir) naves espaciales, por analogía con el puerto marítimo para barcos o el aeropuerto para aeronaves. Ubicado en el famoso Cabo Cañaveral, nuestro puerto espacial está idealmente situado para aprovechar la rotación de la Tierra en el lanzamiento.",
+      "images": {
+        "portrait": "image-spaceport-portrait.jpg",
+        "landscape": "image-spaceport-landscape.jpg"
+      }
+    },
+    {
+      "slug": "space-capsule",
+      "name": "Cápsula espacial",
+      "description": "Una cápsula espacial es una nave espacial, a menudo tripulada, que utiliza una cápsula de reentrada de cuerpo romo para reingresar a la atmósfera terrestre sin alas. Nuestra cápsula es donde pasarás tu tiempo durante el vuelo. Incluye un gimnasio espacial, cine y muchas otras actividades para mantenerte entretenido.",
+      "images": {
+        "portrait": "image-space-capsule-portrait.jpg",
+        "landscape": "image-space-capsule-landscape.jpg"
+      }
+    }
+  ]
+}
