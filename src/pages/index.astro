@@ -1,24 +1,18 @@
 ---
-import "../styles/global.css";
+import BaseLayout from "@layouts/BaseLayout.astro";
 ---
 
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="dark" />
-    <link
-      rel="icon"
-      type="image/png"
-      href={`${import.meta.env.BASE_URL}favicon.png`}
-    />
-    <title>Space Tourism</title>
-  </head>
-  <body>
-    <main class="mx-auto flex min-h-dvh max-w-3xl flex-col justify-center px-6">
-      <h1 class="font-display text-4xl">Space Tourism</h1>
-      <p class="mt-3 text-space-blue">Migración a Astro en curso.</p>
-    </main>
-  </body>
-</html>
+<BaseLayout
+  title="Space Tourism | Turismo espacial"
+  description="Explorá destinos, tripulación y tecnología para tu próximo viaje al espacio."
+  section="home"
+>
+  <section class="mx-auto w-full max-w-6xl px-6 py-16 sm:px-10 lg:px-16">
+    <h1 class="text-display-4 tracking-eyebrow text-space-blue uppercase">
+      Shell en construcción
+    </h1>
+    <p class="mt-4 max-w-prose text-body-lg text-space-blue">
+      La estructura, la navegación y los fondos ya están en su lugar.
+    </p>
+  </section>
+</BaseLayout>
