@@ -1,0 +1,29 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { withBase } from "@lib/paths";
+---
+
+<BaseLayout
+  title="Página no encontrada | Space Tourism"
+  description="La página que buscas no existe o cambió de lugar."
+  section="home"
+  noindex
+>
+  <section class="mx-auto flex w-full max-w-[1440px] flex-1 flex-col items-center justify-center gap-8 px-6 py-16 text-center sm:px-10 lg:px-16">
+    <div class="max-w-xl">
+      <p class="text-nav tracking-eyebrow text-space-blue uppercase sm:text-[20px] lg:text-display-5">
+        Error 404
+      </p>
+      <h1 class="mt-4 text-display-4 text-space-white uppercase sm:text-display-3">
+        Perdido en el espacio
+      </h1>
+      <p class="mx-auto mt-6 max-w-[444px] text-body-lg text-space-blue">
+        La página que buscas no existe o cambió de lugar. Volvamos a la base.
+      </p>
+    </div>
+
+    <a href={withBase("/")} class="explore-button">
+      Inicio
+    </a>
+  </section>
+</BaseLayout>

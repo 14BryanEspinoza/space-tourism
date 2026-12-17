@@ -1,0 +1,85 @@
+---
+import closeIcon from "@assets/shared/icon-close.svg";
+import hamburgerIcon from "@assets/shared/icon-hamburger.svg";
+import logo from "@assets/shared/logo.svg";
+import { activeNavPath, NAV_ITEMS } from "@lib/nav";
+import { withBase } from "@lib/paths";
+
+const activePath = activeNavPath(Astro.url.pathname, import.meta.env.BASE_URL);
+---
+
+<header data-site-header class="relative z-40">
+  <div class="flex items-center justify-between gap-4 px-6 py-6 md:px-10 lg:gap-16 lg:py-0 lg:pt-10 lg:pr-0 lg:pl-16">
+    <a
+      href={withBase("/")}
+      class="inline-flex min-h-11 min-w-11 shrink-0 items-center"
+      aria-label="Space Tourism, ir al inicio"
+    >
+      <img
+        src={logo.src}
+        alt=""
+        width="48"
+        height="48"
+        class="h-10 w-10 lg:h-12 lg:w-12"
+      />
+    </a>
+
+    <button
+      type="button"
+      data-nav-toggle
+      aria-expanded="false"
+      aria-controls="site-nav"
+      class="-mr-2 inline-flex min-h-11 min-w-11 items-center justify-end md:hidden"
+    >
+      <span class="sr-only" data-nav-label>
+        Abrir menú
+      </span>
+      <img
+        data-nav-icon="open"
+        src={hamburgerIcon.src}
+        alt=""
+        width="24"
+        height="21"
+      />
+      <img
+        class="nav-icon-close"
+        src={closeIcon.src}
+        alt=""
+        width="20"
+        height="21"
+      />
+    </button>
+
+    <div class="hidden h-px flex-1 bg-white/25 lg:block"></div>
+
+    <nav
+      id="site-nav"
+      data-site-nav
+      class="site-nav"
+      aria-label="Navegación principal"
+    >
+      <ul>
+        {NAV_ITEMS.map((item) => (
+          <li>
+            <a
+              href={withBase(item.path)}
+              aria-current={activePath === item.path ? "page" : undefined}
+              class="nav-link"
+            >
+              <span class="nav-link__index" aria-hidden="true">
+                {item.index}
+              </span>
+              <span>{item.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  import { initSiteNav } from "@scripts/nav";
+
+  initSiteNav();
+</script>
